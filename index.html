@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Banco Nova — Cuenta</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="#0b5cff"/>
+            <path d="M6 14L10 9l4 6 4-8" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h1>Banco Nova</h1>
+        </div>
+        <div class="user">
+          <div class="user-balance" id="top-balance">Saldo: <strong>$0.00</strong></div>
+          <div class="avatar">MA</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-grid">
+      <section class="account-card">
+        <h2>Resumen de cuenta</h2>
+        <div class="balance" id="balance">$0.00</div>
+        <div class="account-meta">
+          <div>
+            <small>Cuenta</small>
+            <div id="account-number">**** 1234</div>
+          </div>
+          <div>
+            <small>Tipo</small>
+            <div>Ahorros</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="transfer-card">
+        <h2>Transferir</h2>
+        <form id="transfer-form">
+          <label>Cuenta destino
+            <input type="text" id="to-account" placeholder="Número o alias" required />
+          </label>
+          <label>Monto
+            <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required />
+          </label>
+          <label>Concepto
+            <input type="text" id="concept" placeholder="Motivo (opcional)" />
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Enviar transferencia</button>
+            <button type="button" id="btn-simulate" class="btn-ghost">Simular</button>
+          </div>
+        </form>
+        <div id="transfer-msg" class="msg" aria-live="polite"></div>
+      </section>
+
+      <section class="transactions-card">
+        <h2>Movimientos recientes</h2>
+        <div class="table-wrap">
+          <table id="transactions-table">
+            <thead>
+              <tr><th>Fecha</th><th>Descripción</th><th class="amount">Monto</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="quick-actions">
+        <h3>Acciones rápidas</h3>
+        <ul>
+          <li><button class="action">Pagar</button></li>
+          <li><button class="action">Recargar</button></li>
+          <li><button class="action">Ajustes</button></li>
+        </ul>
+        <small class="help">Interfaz de demostración — sin conexión</small>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">© Banco Nova — UI de demostración</div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
